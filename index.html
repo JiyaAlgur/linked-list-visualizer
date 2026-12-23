@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Singly Linked List Visualizer</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="home">
+<header><div><h1>Linked list visualizer</h1><p>Add, insert, delete and print, one step at a time.</p></div>
+<button class="info" id="aboutBtn">What is a linked list?</button></header>
+<section class="card">
+<h2 style="margin-top:0">1. Choose an operation</h2>
+<div class="row" id="tabs">
+<button class="add" data-p="pAdd" aria-pressed="true">Add at end</button>
+<button class="ins" data-p="pIns" aria-pressed="false">Insert</button>
+<button class="del" data-p="pDel" aria-pressed="false">Delete</button>
+<button class="prt" data-p="pPrt" aria-pressed="false">Print</button></div>
+<div class="panel" id="pAdd"><div class="row"><label>Value <input id="value" value="40" maxlength="4" inputmode="numeric"></label><button class="add" id="add">Add at end</button></div></div>
+<div class="panel" id="pIns" hidden><div class="row"><label>Value <input id="insValue" value="25" maxlength="4" inputmode="numeric"></label><label>Index <input id="index" value="1" maxlength="3" inputmode="numeric"></label><button class="ins" id="ins">Insert at index</button></div></div>
+<div class="panel" id="pDel" hidden>
+<p>Tap a number to select it, or type your own. The first index is 0.</p>
+<div class="row" id="chips"></div>
+<div class="row"><label>Value <input id="target" value="20" maxlength="4" inputmode="numeric"></label><button class="del" id="del">Delete this value</button></div>
+<div class="row"><label>Index <input id="delIndex" value="1" maxlength="3" inputmode="numeric"></label><button class="del" id="delAt">Delete at this index</button></div></div>
+<div class="panel" id="pPrt" hidden><div class="row"><button class="prt" id="show">Print the list</button></div></div>
+<p id="msg" role="alert"></p>
+<div class="row"><button id="reset">Reset list</button><button class="del" id="empty">Empty list</button></div>
+</section>
+<section class="card">
+<h2 style="margin-top:0">2. Watch each step</h2>
+<p id="facts"></p>
+<div id="say" aria-live="polite"></div>
+<div class="row"><button id="prev">Previous</button><button class="ins" id="next">Next</button><button class="add" id="play">Play</button><label>Speed <select id="speed"><option value="2600">Slow</option><option value="1600" selected>Normal</option><option value="800">Fast</option></select></label><label><input type="checkbox" id="auto" checked> Play automatically</label></div>
+<label><span id="count"></span><input type="range" id="seek" min="0" value="0"></label>
+<p>You can also use the left and right arrow keys.</p>
+<div id="scroll"><div id="stage"></div></div>
+<p>Printed on screen: <span id="out"></span></p>
+</section>
+<h2>3. Follow the Python code</h2>
+<pre id="code"></pre>
+</main>
+<main id="about" hidden>
+<button class="info" id="back">Back to visualizer</button>
+<article class="card" style="margin-top:20px">
+<h2>What is a Linked List?</h2>
+<p>Definition: A Linked List is a linear data structure in which elements are stored in separate nodes, and each node contains data and a reference (address) to the next node.</p>
+<h2>What is Head and Tail?</h2>
+<p>Head is the reference to the first node of a linked list, so every traversal starts there. Tail is the last node; in a singly linked list its next is None. If the list is empty, head is None. If there is only one node, it is both the head and the tail.</p>
+<p>In simple words, each element is connected to the next element using a pointer.</p>
+<h2>Array and linked list: the difference</h2>
+<div class="scroll-x"><table><tr><th>Array</th><th>Linked List</th></tr>
+<tr><td>Stores elements in contiguous memory locations.</td><td>Stores elements in separate memory locations.</td></tr>
+<tr><td>Usually has a fixed size in basic arrays.</td><td>Can grow or shrink dynamically.</td></tr>
+<tr><td>Accessing elements is fast using an index.</td><td>Accessing elements requires traversal.</td></tr>
+<tr><td>Insertion and deletion can be costly.</td><td>Insertion and deletion are easier when the node position is known.</td></tr>
+<tr><td>Uses less memory per element.</td><td>Requires extra memory for pointers.</td></tr></table></div>
+<p>If the interviewer asks, "What is the difference between an Array and a Linked List?"</p>
+<p>You can answer:</p>
+<p>"An Array and a Linked List are both linear data structures. An Array stores elements in contiguous memory locations, whereas a Linked List stores elements in separate nodes connected using pointers. Arrays provide faster access using indexes, while Linked Lists make insertion and deletion easier. We use Arrays when we need frequent data access, and Linked Lists when we frequently insert or delete elements."</p>
+<h2>Time complexity (asked in interviews)</h2>
+<div class="scroll-x"><table><tr><th>Operation</th><th>Array</th><th>Linked List</th></tr>
+<tr><td>Access by index</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Search</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>Insertion at beginning</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>Deletion at beginning</td><td>O(n)</td><td>O(1)</td></tr></table></div>
+<h2>Types of linked lists</h2>
+<p>There are 4 main types of Linked Lists:</p>
+<p>1. Singly Linked List: Each node contains data and a pointer to the next node.</p>
+<p>2. Doubly Linked List: Each node contains data and two pointers, one to the previous node and another to the next node.</p>
+<p>3. Circular Singly Linked List: The last node points back to the first node, forming a circle.</p>
+<p>4. Circular Doubly Linked List: Each node has previous and next pointers, and the last and first nodes are connected in both directions.</p>
+</article>
+</main>
+<script src="js/script.js"></script>
+</body>
+</html>
