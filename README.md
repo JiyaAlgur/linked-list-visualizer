@@ -2,7 +2,7 @@
 
 A web page for learning singly linked lists one step at a time.
 
-**Live demo:** https://YOUR-USERNAME.github.io/linked-list-visualizer/
+**Live demo:** https://jiyaalgur.github.io/linked-list-visualizer/#
 
 ## Features
 - Add at end, insert at index, delete by value or index, and print
